@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lexy - Privacy Policy</title>
-    <meta name="description" content="How the Lexy voice notes app collects, uses and protects your information.">
+    <meta name="description" content="What the Lexy app stores on your device, what it sends to other services, and how to stop it.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&display=swap" rel="stylesheet">
@@ -31,211 +31,162 @@
 
     <main class="container">
         <div class="meta">
-            <span><strong>Effective date:</strong> October 12, 2026</span>
-            <span><strong>Last updated:</strong> November 4, 2026</span>
+            <span><strong>Effective:</strong> [date of publication]</span>
         </div>
 
         <nav class="toc" aria-label="Contents">
             <div class="toc-title">On this page</div>
             <ol>
                 <li><a href="#introduction">Introduction</a></li>
-                <li><a href="#information-we-collect">Information We Collect</a></li>
-                <li><a href="#how-we-use-your-information">How We Use It</a></li>
-                <li><a href="#third-party-services">Third-Party Services</a></li>
-                <li><a href="#advertising">Advertising</a></li>
-                <li><a href="#data-retention">Data Retention</a></li>
-                <li><a href="#data-security">Data Security</a></li>
-                <li><a href="#your-rights">Your Rights</a></li>
-                <li><a href="#deleting-your-account">Deleting Your Account</a></li>
-                <li><a href="#children-s-privacy">Children's Privacy</a></li>
+                <li><a href="#nights">Nights</a></li>
+                <li><a href="#ai-transcription">AI transcription</a></li>
+                <li><a href="#live-text">Live text and speaker detection</a></li>
+                <li><a href="#ai-outputs">AI outputs</a></li>
+                <li><a href="#cloud-backup">Cloud backup</a></li>
+                <li><a href="#android-backup">Backup by Android</a></li>
+                <li><a href="#other-services">Other services and data</a></li>
+                <li><a href="#deleting-your-account">Your choices and deletion</a></li>
+                <li><a href="#data-security">Security and children</a></li>
+                <li><a href="#third-party-services">Service providers</a></li>
+                <li><a href="#your-rights">Your rights</a></li>
+                <li><a href="#children-s-privacy">Children's privacy</a></li>
                 <li><a href="#permissions">Permissions</a></li>
-                <li><a href="#changes">Changes</a></li>
-                <li><a href="#contact-us">Contact Us</a></li>
+                <li><a href="#changes">Changes to this notice</a></li>
+                <li><a href="#contact-us">Contact</a></li>
             </ol>
         </nav>
 
         <div class="section">
             <h2 id="introduction">Introduction</h2>
-            <p>This Privacy Policy explains what information the Lexy voice notes app ("Lexy", "we", "us") collects, how it is used, who it is shared with, and the choices you have. Lexy is published by Sug &amp; Pep Studios. We do not sell your personal information, and we never sell or share the content of your notes or recordings.</p>
+            <p>Lexy records audio only after you grant microphone permission. Notes, nights, transcripts, categories, and recordings are stored in the app on your device. Some features send data to other services. This notice says which ones, when, and how to stop it.</p>
+            <p>Lexy works without an account. Firebase then gives your installation an anonymous guest identifier. AI transcription, AI outputs, and cloud backup need an account.</p>
         </div>
 
         <div class="section">
-            <h2 id="information-we-collect">Information We Collect</h2>
-
-            <h3>1. Account information</h3>
+            <h2 id="nights">Nights</h2>
+            <p>A night is a recording of up to one minute. Lexy stores the recording, the words that were recognized while you spoke, and a ring drawn from the loudness and pauses of your voice. The ring is calculated on your device.</p>
+            <h3>Questions and quotes from your nights (optional)</h3>
+            <p>After the first night that has text, Lexy asks whether it may pick up where you left off. Nothing is sent for this before you agree. If you agree, Lexy sends the text of a night and its language through a Firebase Cloud Function to OpenAI, which processes it as a service provider. The voice recording is not sent for this. The answer contains a short quote from your own words, a question for one of the next evenings, a topic of up to three words, and whether the night was a heavy one. For a heavy night Lexy asks no question and shows no quote.</p>
             <ul>
-                <li>Your email address and, if you sign in with Google (or Apple on iOS), the name and email address that provider shares</li>
-                <li>A user ID assigned by Firebase Authentication. Passwords are handled by Firebase Authentication and are never visible to us</li>
+                <li><strong>Which nights are sent.</strong> Every new night that has text of up to 2,000 characters. When you agree, also nights of the last three days that have text and were not looked at yet. Text that is added later, by AI transcription or by you, is sent too if the night was not looked at yet. A night that was looked at is not sent again.</li>
+                <li><strong>When.</strong> Right after the recording. If there is no connection, Lexy tries again while you use it and in the background while it is closed, until 17:00 on the next day, or for 24 hours if the text came later. The same background work uploads nights that wait for the cloud backup, if you have Premium.</li>
+                <li><strong>What the server keeps.</strong> OpenAI is asked not to store the request (<code>store: false</code>). The function keeps the answer, which includes the quote, and a one-way hash of the text for up to seven days, so that a repeated request is not charged twice. A daily clean-up then deletes them, so it can take one day more. This is also so if you delete the night or withdraw your consent in the meantime. The usage record of a prepared night stays with your other usage records until your account or your guest data is deleted. It holds an identifier of the night and eight characters of another one-way hash of its text.</li>
+                <li><strong>How to turn it off.</strong> In Settings, under Nights, turn off "Pick up where you left off". Lexy then sends no more nights and deletes from your device the quotes, the waiting question, and the marks that say where in the recording the quote is. The recordings themselves stay. An answer that arrives later is not kept. The topic and the mark of a heavy night stay with the night until you delete it. If you use the cloud backup, its copy is changed with the next upload. Without Premium nothing is uploaded, so an older backup keeps the earlier state until you have Premium again or delete the night.</li>
+                <li><strong>More than one phone.</strong> You choose on each phone separately. A phone on which you agreed can also send nights that reached it through the backup. If you use the cloud backup, turning it off on one phone also clears the waiting questions on your other phones when they next sync.</li>
             </ul>
-
-            <h3>2. Notes and recordings</h3>
-            <ul>
-                <li><strong>On your device:</strong> Notes, transcripts, categories and audio recordings are stored locally on your phone</li>
-                <li><strong>Cloud backup (Premium):</strong> If you use cloud backup, your notes and recordings are also stored in private, account-only locations in Google Firebase (Cloud Firestore and Cloud Storage) so you can restore them on another device</li>
-                <li>Your notes are never public and are never shown to other users</li>
-            </ul>
-
-            <h3>3. Transcription</h3>
-            <ul>
-                <li><strong>Consent first:</strong> Before a recording is transcribed, Lexy explains the transfer and asks for your permission. Without it, recording still works and audio stays on your device</li>
-                <li><strong>How it works:</strong> The recording is uploaded to a private Firebase Storage location. Our server checks your account, the file type, size and length, and your monthly allowance, then sends the audio to OpenAI for speech-to-text, together with the note title and any words you added under <strong>Custom vocabulary</strong> in Settings as spelling hints. The transcript is returned to the app</li>
-                <li><strong>Control:</strong> You can turn off <strong>Allow AI transcription</strong> in Settings at any time</li>
-            </ul>
-
-            <h3>4. Live text and speaker detection (on your device)</h3>
-            <ul>
-                <li><strong>Live text:</strong> While you record, Lexy can show text as you speak using your device's built-in speech recognition (provided by Google on Android). Lexy asks it to use an installed on-device language pack and receives only the resulting text</li>
-                <li><strong>Speaker detection:</strong> Telling speakers apart runs entirely on your device. The voice model it needs is downloaded once from a public server, with your permission; no audio is sent when it is downloaded or used</li>
-            </ul>
-
-            <h3>5. AI outputs</h3>
-            <ul>
-                <li><strong>Consent first:</strong> Before Lexy creates an output from a note (for example a meeting summary or a follow-up email), it asks for your permission</li>
-                <li><strong>How it works:</strong> The note's text and spoken language are sent through our server to OpenAI, which creates the result. OpenAI is asked not to store the request</li>
-                <li><strong>On our server:</strong> The result and a one-way hash of the note text are kept for up to 7 days so a retried request is not charged twice, then deleted. The note text itself is not stored on the server</li>
-                <li><strong>Saved results:</strong> Results are saved on your device. With Premium, each result is also backed up in your private cloud space next to its note; deleting the output or the note deletes the cloud copy</li>
-                <li><strong>Control:</strong> You can withdraw this consent in Settings at any time</li>
-            </ul>
-
-            <h3>6. Usage and subscription information</h3>
-            <ul>
-                <li>How many transcription minutes and AI outputs you used this month, so monthly limits can be applied</li>
-                <li>For Premium: the subscription product, status and expiry date verified with Google Play, and a one-way hash of the purchase token. We never receive your card or payment details</li>
-            </ul>
-
-            <h3>7. Device, diagnostic and usage data</h3>
-            <ul>
-                <li><strong>Crash reports:</strong> Firebase Crashlytics collects crash logs and basic device details (model, OS version, app version)</li>
-                <li><strong>Analytics:</strong> Firebase Analytics collects app interaction events, such as screens opened and features used, to help us improve the app</li>
-                <li><strong>App integrity:</strong> Firebase App Check uses Google Play Integrity to confirm requests come from the genuine Lexy app</li>
-                <li>We do not intentionally send recording audio or transcript text to analytics or crash reporting</li>
-            </ul>
-
-            <h3>8. Advertising ID</h3>
-            <p>Free accounts on Android see ads from Google AdMob, which can use your device's resettable Advertising ID. See <a href="#advertising">Advertising</a>.</p>
+            <h3>Widget</h3>
+            <p>The widget on your home screen shows the ring and the length of your last night, and whether a question is waiting. It shows your words and your own question only if you allow that separately, because other people may see your home screen. You can change this in Settings. After a tap, the widget plays last night's recording, but only if the night was looked at and is not heavy. The notification during playback does not contain your words. The widget reads its data from Lexy's private storage and sends nothing.</p>
+            <h3>Evening reminder</h3>
+            <p>The reminder is off until you turn it on. It is planned on your phone, and no server sends it. Its text is always the same and never contains your question.</p>
         </div>
 
         <div class="section">
-            <h2 id="how-we-use-your-information">How We Use Your Information</h2>
+            <h2 id="ai-transcription">AI transcription</h2>
+            <p>AI transcription does not happen on your device. It starts only when you choose "Transcribe with AI" for a recording. Before the first time, Lexy explains the transfer and asks for consent. Lexy uploads the recording to a user-scoped Firebase Storage location. A Firebase Cloud Function validates identity, file type, size, and duration, enforces usage limits, and sends the audio to OpenAI for speech-to-text processing, together with the note title and any custom vocabulary you entered in Settings as spelling hints. OpenAI processes the audio as a service provider. API credentials are held only in server-side Secret Manager.</p>
+            <p>The uploaded recording is deleted right after the transcript is made. If the transcription fails, the upload stays so that it can be tried again. The server keeps a copy of the transcript, with the title and the custom vocabulary, so that an interrupted request can be answered. A failed upload and this copy are deleted after up to seven days by a daily clean-up, so it can take one day more. The transcript in the app stays until you delete it. Recordings saved with the cloud backup are kept separately, until the note, its recording, or the account is deleted.</p>
+        </div>
+
+        <div class="section">
+            <h2 id="live-text">Live text and speaker detection</h2>
+            <p>Live text is written by your phone's own speech recognition service, usually Google's. Lexy gives it the sound while you speak, asks it to use a language pack installed on the phone, and receives the recognized text. If the phone has no such pack, the service may send the sound to its provider or download the pack; the provider's own privacy terms apply to that. If you do not want this, record audio only; nights always use live text where the phone supports it. Speaker detection runs on the device; its voice model is downloaded once from a public server after you agree, and no audio is sent.</p>
+        </div>
+
+        <div class="section">
+            <h2 id="ai-outputs">AI outputs</h2>
+            <p>When you ask Lexy to create an output from a note (for example a meeting summary or a follow-up email), it first asks for your consent, then sends the note's text and spoken language through a Firebase Cloud Function to OpenAI, which creates the result as a service provider. OpenAI is asked not to store the request (<code>store: false</code>). The function keeps the result and a one-way hash of the input for up to seven days so a retried request is not charged twice; the daily clean-up then deletes them, so it can take one day more. The note text itself is not stored for this on the server. Results are saved on your device. With Premium, each result is also backed up in your private Firestore path next to the note it was made from, so it is restored with your notes on another device; deleting the output or its note deletes the cloud copy. After Premium ends you can still restore and delete backed-up outputs, but new ones are no longer uploaded. Each output counts towards a monthly allowance kept with your usage records. You can withdraw consent in Settings.</p>
+        </div>
+
+        <div class="section">
+            <h2 id="cloud-backup">Cloud backup</h2>
+            <p>The cloud backup is part of Premium and separate from the consents above. With Premium, Lexy automatically uploads your notes and nights, with their text, recordings, categories, and AI outputs, to your private Firestore and Cloud Storage paths. For a night this includes the ring, the quote, the question, the topic, and the mark of a heavy night. When you sign in on a phone, your backup is downloaded to it. After that, changes from other phones come when you sync. After Premium ends nothing new is uploaded; what is there can still be downloaded and deleted.</p>
+            <p>Firebase also keeps its own copy of synced text on your phone, so that it works with a poor connection. Neither signing out nor deleting the account empties that copy. Clearing the app's data or uninstalling Lexy deletes it.</p>
+        </div>
+
+        <div class="section">
+            <h2 id="android-backup">Backup by Android</h2>
+            <p>Android may keep a copy of Lexy's data, including your notes and recordings, in your own Google account. From version 1.2.0 on this happens only on phones where that copy is encrypted end to end (Android 9 or later with a screen lock). You can turn it off in Android's settings.</p>
+        </div>
+
+        <div class="section">
+            <h2 id="other-services">Other services and data</h2>
             <ul>
-                <li>Save, transcribe, back up and restore your notes, and create the AI outputs you ask for</li>
-                <li>Sign you in and keep your account secure</li>
-                <li>Apply monthly transcription and AI output limits and verify Premium subscriptions</li>
-                <li>Show ads to free users</li>
-                <li>Fix crashes, prevent abuse and improve the app</li>
-                <li>Answer your support requests</li>
+                <li>Firebase Authentication processes account identifiers, guest identifiers, and sign-in data.</li>
+                <li>When you sign in with an account, Firestore holds a profile: your account identifier, email address, name, the link to your profile photo, how you sign in, your subscription, and when the profile was made. The name and the photo link come from your sign-in provider or from what you enter, and can be empty. A guest has no profile.</li>
+                <li>Firebase App Check uses Google Play Integrity to confirm that requests come from the genuine app.</li>
+                <li>Firestore and Cloud Storage hold backed-up user content, server-verified subscription entitlements, transcription jobs, prepared nights, and usage records (minutes, outputs, nights, and the amount of text processed by AI).</li>
+                <li>Firebase Analytics and Crashlytics receive app interaction, device, diagnostic, and crash data. For nights, Analytics receives that one was started or saved, its length in four steps, whether it has text, how long ago your first night was in three steps, whether the question was a personal or a general one, whether you agreed to the questions, whether you listened in the app or on the widget, whether the widget is placed, and where you opened the Premium page from. It does not receive your text, questions, topics, quotes, or recordings, nor whether a night was heavy.</li>
+                <li>Google Play processes Android subscription purchases. Lexy stores verified product, state, expiration, and a one-way purchase-token hash. Raw purchase tokens are not logged. A record with this hash, its status, and its dates stays after the account is deleted, without your account, product, and order number, so that the same purchase cannot be linked to another account.</li>
+                <li id="advertising">Lexy 1.2.0 and later shows no ads and does not request the Android advertising ID permission. Versions before 1.2.0 show Google AdMob ads to free accounts until they are updated. There Google may process the advertising identifier and device, network, and ad interaction data; where a choice is required, you can change it in the settings of that version.</li>
             </ul>
+            <p>Lexy does not sell note or audio content. Private recordings are not public. Operational logs use job and account identifiers, status, latency, duration, quota actions, and error categories; they must not contain audio, transcripts, credentials, authorization headers, or purchase tokens.</p>
         </div>
 
         <div class="section">
-            <h2 id="third-party-services">Third-Party Services</h2>
-            <p>Lexy works with these service providers. Each receives only what it needs for the purpose listed.</p>
-
-            <h3>Google Firebase</h3>
-            <p><strong>Purpose:</strong> Sign-in (Authentication), cloud backup (Cloud Firestore and Cloud Storage), backend (Cloud Functions), App Check, Analytics and Crashlytics<br>
-            <strong>Privacy:</strong> <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></p>
-
-            <h3>OpenAI</h3>
-            <p><strong>Purpose:</strong> Converting your recordings to text and creating AI outputs from your notes, only after you allow each of them<br>
-            <strong>Privacy:</strong> <a href="https://openai.com/policies/privacy-policy">openai.com/policies/privacy-policy</a></p>
-
-            <h3>Google AdMob</h3>
-            <p><strong>Purpose:</strong> Showing ads to free users on Android<br>
-            <strong>Privacy:</strong> <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p>
-
-            <h3>Google Play</h3>
-            <p><strong>Purpose:</strong> Processing Premium subscriptions<br>
-            <strong>Privacy:</strong> <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></p>
-
-            <h3>Google Sign-In and Sign in with Apple</h3>
-            <p><strong>Purpose:</strong> Optional ways to sign in. We receive only your name and email address</p>
-
-            <p>These providers may process data in countries other than your own, including the United States, under their own safeguards.</p>
+            <h2 id="deleting-your-account">Your choices and deletion</h2>
+            <p>You can record, write, and keep nights without an account and without any of the consents above. Declining AI transcription does not prevent recording; no recording is then sent to OpenAI. You can withdraw each consent at any time in Settings.</p>
+            <p>You can delete notes, nights, and recordings in the app. For a night you can also delete only the audio and keep the ring and the text. Deleting a note or a night also deletes its copy in the cloud backup; without a connection this happens at a later sync. Copies that only answer repeated requests are deleted after the time named above.</p>
+            <p>"Delete guest entries and leave" deletes everything a guest recorded on this device and, if there is a connection, what the server holds for this guest. Account deletion requires a recent sign-in and removes the authenticated user's app data and storage, except for the purchase record named above; partial failures are reported so deletion can be retried safely. Subscriptions must be managed in Google Play and are not canceled by deleting the account or the app.</p>
+            <p>Device backups, Firebase backup behavior, legal retention duties, and service-provider backup deletion may delay final erasure outside Lexy's active datasets. Google Cloud Storage, for example, may keep a deleted recording restorable for some days before it is gone for good.</p>
         </div>
 
         <div class="section">
-            <h2 id="advertising">Advertising</h2>
+            <h2 id="data-security">Security and children</h2>
+            <p>Lexy uses authenticated, owner-scoped Firebase access controls and server-authoritative billing and quotas. No transmission or storage system is risk-free. Lexy is intended for users aged 13 and over.</p>
+        </div>
+
+        <div class="section">
+            <h2 id="third-party-services">Service providers</h2>
+            <p>Lexy works with these service providers. Each receives only what it needs for the purpose listed. We do not sell your personal information, and the text and audio of your notes are never shared with advertisers.</p>
             <ul>
-                <li><strong>Who sees ads:</strong> Free accounts on Android see a banner at the bottom of the notes list. Lexy does not show full-screen ads. Premium accounts see no ads</li>
-                <li><strong>What Google may process:</strong> Your Advertising ID, device and network information, approximate location derived from your IP address, and how you interact with ads</li>
-                <li><strong>Consent:</strong> Where required (for example in the EEA, the UK and Switzerland), Lexy asks for your consent through Google's consent form before personalized ads are shown. You can change your choice in <strong>Settings &rarr; Ad privacy choices</strong></li>
-                <li><strong>Never shared:</strong> The text and audio of your notes are never shared with advertisers</li>
-                <li><strong>Control:</strong> You can reset or delete your Advertising ID in your device settings</li>
+                <li><strong>Google Firebase:</strong> Sign-in, cloud backup, backend, App Check, Analytics, and Crashlytics. <a href="https://firebase.google.com/support/privacy">Privacy information of Firebase</a></li>
+                <li><strong>OpenAI:</strong> Converting your recordings to text, creating AI outputs from your notes, and preparing quotes and questions from your nights, only after you allow each of them. <a href="https://openai.com/policies/privacy-policy">Privacy policy of OpenAI</a></li>
+                <li><strong>Google Play:</strong> Processing Premium subscriptions. <a href="https://policies.google.com/privacy">Privacy policy of Google</a></li>
+                <li><strong>Google Sign-In and Sign in with Apple:</strong> Optional ways to sign in. What Lexy receives from them is listed under <a href="#other-services">Other services and data</a></li>
+                <li><strong>Google AdMob, only in versions before 1.2.0:</strong> Showing ads to free accounts on Android. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a></li>
             </ul>
+            <p>These providers may process data in countries other than your own, including the United States, under their own safeguards. Data sent to Lexy's cloud is encrypted in transit (HTTPS/TLS) and stored encrypted at rest by Google Cloud.</p>
+            <p>Firebase Crashlytics keeps crash reports for up to 90 days. Providers such as OpenAI may keep request data for a limited time under their own policies, for example to prevent abuse.</p>
         </div>
 
         <div class="section">
-            <h2 id="data-retention">Data Retention</h2>
-            <ul>
-                <li><strong>Notes and recordings on your device:</strong> Kept until you delete them, delete your account or uninstall the app</li>
-                <li><strong>Cloud backups:</strong> Kept until you delete the note or recording, or delete your account</li>
-                <li><strong>Transcription uploads:</strong> The copy of a recording uploaded for transcription is deleted automatically about 7 days after the request, so a failed transcription can be retried in the meantime</li>
-                <li><strong>AI output requests:</strong> The result and a one-way hash of the input are deleted from our server after up to 7 days</li>
-                <li><strong>Account, transcripts and usage records:</strong> Kept until you delete your account</li>
-                <li><strong>Purchase records:</strong> When you delete your account, we keep only a one-way hash of the purchase token, with no link to you, so a subscription cannot be moved to another account. Google Play keeps its own transaction records</li>
-                <li><strong>Crash reports:</strong> Kept by Firebase Crashlytics for up to 90 days</li>
-                <li><strong>Service providers:</strong> Providers such as OpenAI may keep request data for a limited time under their own policies, for example to prevent abuse. Backups held by our providers may take additional time to expire</li>
-            </ul>
-        </div>
-
-        <div class="section">
-            <h2 id="data-security">Data Security</h2>
-            <ul>
-                <li>All data is encrypted in transit (HTTPS/TLS) and stored encrypted at rest by Google Cloud</li>
-                <li>Security rules limit each account to its own notes and recordings</li>
-                <li>Subscriptions and transcription limits are verified on our servers, not on your device</li>
-                <li>API keys for AI processing are kept only on our servers</li>
-            </ul>
-            <p>No method of transmission or storage is completely secure, but we work to protect your information.</p>
-        </div>
-
-        <div class="section">
-            <h2 id="your-rights">Your Rights</h2>
+            <h2 id="your-rights">Your rights</h2>
             <p>Depending on where you live (for example under the GDPR or CCPA), you have the right to:</p>
             <ul>
                 <li>Access the personal data we hold about you and get a copy of it</li>
                 <li>Correct inaccurate data</li>
-                <li>Delete your account and data (see below)</li>
-                <li>Withdraw consent for AI transcription, AI outputs or personalized ads at any time in Settings</li>
+                <li>Delete your account and data</li>
+                <li>Withdraw your consent for AI transcription, AI outputs, or questions from your nights at any time in Settings</li>
                 <li>Object to or restrict certain processing</li>
                 <li>Complain to your local data protection authority</li>
             </ul>
-            <p>To make a request, email <a href="mailto:ekincan@casim.net">ekincan@casim.net</a> from the address on your account.</p>
+            <p>To make a request, email <a href="mailto:ekincan@casim.net">ekincan@casim.net</a> from the address on your account. To delete your account in the app, open <strong>Profile &rarr; Delete account and data</strong>. If you can't access the app, see <a href="delete-account.html">how to request deletion</a>.</p>
         </div>
 
         <div class="section">
-            <h2 id="deleting-your-account">Deleting Your Account</h2>
-            <p>You can delete your account at any time in the app: open <strong>Profile &rarr; Delete account and data</strong>. This permanently deletes your notes and recordings on the device and in the cloud, your usage records and your Lexy account. If you can't access the app, see <a href="delete-account.html">how to request deletion</a>.</p>
-            <div class="highlight">
-                <p>Deleting your account doesn't cancel a Premium subscription. Cancel it in Google Play under <strong>Payments &amp; subscriptions</strong>.</p>
-            </div>
-        </div>
-
-        <div class="section">
-            <h2 id="children-s-privacy">Children's Privacy</h2>
-            <p>Lexy is intended for users aged 13 and over and is not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has created an account, contact us and we will delete it.</p>
+            <h2 id="children-s-privacy">Children's privacy</h2>
+            <p>Lexy is not directed to children under 13, and we do not knowingly collect personal information from them. If you believe a child under 13 has created an account, contact us and we will delete it.</p>
         </div>
 
         <div class="section">
             <h2 id="permissions">Permissions</h2>
-            <h3>RECORD_AUDIO</h3>
-            <p>Used only while you record a note. Recordings are saved on your device; they leave it only for transcription you allowed, or for Premium cloud backup.</p>
-            <h3>INTERNET</h3>
-            <p>Used to sign in, transcribe, back up notes, verify subscriptions, load ads and send crash reports.</p>
-            <h3>AD_ID</h3>
-            <p>Lets Google AdMob read the Advertising ID for ad delivery, frequency capping, measurement and fraud prevention for free users.</p>
+            <ul>
+                <li><strong>Microphone:</strong> Used only while you record a note or a night</li>
+                <li><strong>Internet:</strong> Used to sign in, transcribe, create AI outputs and questions, back up, verify subscriptions, and send usage and crash data</li>
+                <li><strong>Notifications:</strong> Used for the evening reminder, if you turn it on</li>
+                <li><strong>Start after a restart:</strong> Used to plan the evening reminder again after your phone restarts</li>
+                <li><strong>Foreground service for playback:</strong> Used to play last night's recording from the widget</li>
+                <li><strong>Advertising ID, only in versions before 1.2.0:</strong> Lets Google AdMob read the advertising ID for ads to free accounts</li>
+            </ul>
         </div>
 
         <div class="section">
-            <h2 id="changes">Changes to This Privacy Policy</h2>
-            <p>We may update this policy from time to time. We will post the new version on this page and update the "Last updated" date. For significant changes we will also tell you in the app.</p>
+            <h2 id="changes">Changes to this notice</h2>
+            <p>We may update this notice from time to time. We will post the new version on this page and update its date. For significant changes we will also tell you in the app.</p>
         </div>
 
         <div class="contact-box">
-            <h2 id="contact-us">Contact Us</h2>
-            <p><strong>Email:</strong> <a href="mailto:ekincan@casim.net">ekincan@casim.net</a><br>
-            <strong>App:</strong> Lexy<br>
-            <strong>Developer:</strong> Sug &amp; Pep Studios</p>
+            <h2 id="contact-us">Operator and contact</h2>
+            <p>Lexy is published by Sug &amp; Pep Studios. Contact: <a href="mailto:ekincan@casim.net">ekincan@casim.net</a>. This notice is published at <a href="https://lexy.casim.net/privacy-policy.html">https://lexy.casim.net/privacy-policy.html</a>.</p>
         </div>
 
         <footer class="footer">
